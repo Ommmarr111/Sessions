@@ -132,6 +132,10 @@ table{width:100%;border-collapse:collapse}td,th{text-align:start;padding:5px 2px
 .ins{padding-inline-start:18px;margin:4px 0 0;font-size:14px}.ins li{margin:3px 0}
 
 .tile.hot{border:2px solid var(--ac);padding:10px 13px}button.tile{color:var(--mut)}
+.r3{display:grid;grid-template-columns:1.7fr 1fr;gap:8px;margin-top:12px}.r3 .p{grid-column:1/-1}.r3 .btn{font-size:14px;padding-inline:8px}
+.mini.off .x b,.mini.off .tm{text-decoration:line-through;opacity:.65}
+.hb.big{padding:11px 0;border-top:1px solid var(--bd)}.hb.big:first-of-type{border-top:0}.hb.big .kv{font-size:15px}.hb.big .kv b{font-size:18px}.hb.big strong{display:block}.hb .kv b{white-space:nowrap}
+.det>summary{font-weight:700;color:var(--ac);background:var(--ac2);border-radius:14px;min-height:50px;display:flex;align-items:center;justify-content:center;cursor:pointer;margin-bottom:14px}
 /* home */
 .d7{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;border-top:1px solid var(--bd)}.d7:first-of-type{border-top:0}
 .d7 .x{flex:1;font-weight:700}.d7 .x span{font-weight:400;color:var(--mut);font-size:13px;margin-inline-start:6px}
@@ -176,7 +180,7 @@ button.tile{display:block;width:100%}
 "use strict";
 /* ---------- text ---------- */
 const T={
-ar:{app:"جدول الحصص",ov:"ملخص",tWeek:"الأسبوع ده",lWeek:"الأسبوع اللي فات",tMonth:"الشهر ده",lMonth:"الشهر اللي فات",months:"الدخل شهر بشهر",mAvg:"متوسط الشهور اللي فاتت",mBest:"أحسن شهر",tYear:"السنة دي",allTime:"من أول ما بدأ",weeksOf:"أسابيع الشهر",tapMonth:"دوس على أي شهر تشوف تفاصيله",soFar:"لحد دلوقتي",home:"الرئيسية",gm:"صباح الخير",ge:"مساء الخير",have:"عندك النهارده",freeT:"النهارده فاضي",freeTS:"مفيش حصص. ارتاح!",openDay:"افتح حصص النهارده",next7:"الأيام الجاية",free:"فاضي",freeDays:"الأيام الفاضية",shareFree:"ابعت الأيام الفاضية",noFree:"مفيش أيام فاضية في الأسبوع الجاي.",freeMsg:"الأيام الفاضية عندي:",thisMo:"قبضت الشهر ده",owedAll:"فلوس لسه ليك",start:"ابدأ وضيف حصصك",notif:"إشعار بحصص اليوم",notifS:"موبايلك يفكرك كل يوم عندك فيه حصص",notifOn:"شغال. الموبايل هو اللي بيحدد الوقت، وممكن يتأخر.",notifNo:"مش مدعوم هنا. استخدم تقويم الموبايل بداله.",notifDeny:"الإشعارات مقفولة. اسمح بيها من إعدادات الموبايل.",notifInst:"نزّل التطبيق على الشاشة الرئيسية من Chrome الأول، وبعدين شغّل الإشعار.",on:"شغال",off:"مقفول",day:"اليوم",week:"الأسبوع",money:"الدخل",more:"المزيد",today:"النهارده",add:"حصة جديدة",edit:"تعديل الحصة",weekly:"كل أسبوع",once:"مرة واحدة",days:"الأيام",date:"التاريخ",time:"الميعاد",fee:"السعر",place:"المكان أو اسم المجموعة",stu:"الطلاب (كل طالب في سطر)",stuph:"أحمد - تالتة إعدادي\nأسماء - تانية إعدادي",note:"ملاحظة ثابتة",save:"حفظ",cancel:"إلغاء",close:"إغلاق",cur:"جنيه",
+ar:{app:"جدول الحصص",byW:"أسبوع بأسبوع",byM:"شهر بشهر",byY:"سنة بسنة",lYear:"السنة اللي فاتت",tapRow:"دوس على أي واحد تشوف تفاصيله",older:"عرض الأقدم",analysis:"تحليل أكتر",back:"رجوع",ov:"ملخص",tWeek:"الأسبوع ده",lWeek:"الأسبوع اللي فات",tMonth:"الشهر ده",lMonth:"الشهر اللي فات",months:"الدخل شهر بشهر",mAvg:"متوسط الشهور اللي فاتت",mBest:"أحسن شهر",tYear:"السنة دي",allTime:"من أول ما بدأ",weeksOf:"أسابيع الشهر",tapMonth:"دوس على أي شهر تشوف تفاصيله",soFar:"لحد دلوقتي",home:"الرئيسية",gm:"صباح الخير",ge:"مساء الخير",have:"عندك النهارده",freeT:"النهارده فاضي",freeTS:"مفيش حصص. ارتاح!",openDay:"افتح حصص النهارده",next7:"الأيام الجاية",free:"فاضي",freeDays:"الأيام الفاضية",shareFree:"ابعت الأيام الفاضية",noFree:"مفيش أيام فاضية في الأسبوع الجاي.",freeMsg:"الأيام الفاضية عندي:",thisMo:"قبضت الشهر ده",owedAll:"فلوس لسه ليك",start:"ابدأ وضيف حصصك",notif:"إشعار بحصص اليوم",notifS:"موبايلك يفكرك كل يوم عندك فيه حصص",notifOn:"شغال. الموبايل هو اللي بيحدد الوقت، وممكن يتأخر.",notifNo:"مش مدعوم هنا. استخدم تقويم الموبايل بداله.",notifDeny:"الإشعارات مقفولة. اسمح بيها من إعدادات الموبايل.",notifInst:"نزّل التطبيق على الشاشة الرئيسية من Chrome الأول، وبعدين شغّل الإشعار.",on:"شغال",off:"مقفول",day:"اليوم",week:"الأسبوع",money:"الدخل",more:"المزيد",today:"النهارده",add:"حصة جديدة",edit:"تعديل الحصة",weekly:"كل أسبوع",once:"مرة واحدة",days:"الأيام",date:"التاريخ",time:"الميعاد",fee:"السعر",place:"المكان أو اسم المجموعة",stu:"الطلاب (كل طالب في سطر)",stuph:"أحمد - تالتة إعدادي\nأسماء - تانية إعدادي",note:"ملاحظة ثابتة",save:"حفظ",cancel:"إلغاء",close:"إغلاق",cur:"جنيه",
 extra:"تفاصيل أكتر (اختياري)",dur:"مدة الحصة",nodur:"مش محددة",phone:"رقم ولي الأمر أو الطالب",need:"اكتب المكان والميعاد واختار يوم.",clash:"فيه حصة تانية في نفس الوقت: ",anyway:"احفظ برضه",
 paidb:"رحت وقبضت",oweb:"رحت ولسه مقبضتش",paid:"رحت وقبضت",owe:"لسه مقبضتش",got:"قبضت الفلوس",unmarkT:"شيل العلامة",
 none:"مفيش حصص في اليوم ده",noneS:"يوم راحة، أو دوس على حصة جديدة.",nod:"مفيش حصص",nextUp:"الحصة الجاية",now:"دلوقتي",after:"بعد ",dayDone:"خلصت حصص النهارده",collected:"قبضت",ofx:"من",
@@ -192,7 +196,7 @@ rsF:"اختار ملف",rsP:"أو الصق نص النسخة هنا",rsW:"هيس
 undo:"تراجع",saved:"اتحفظت",feeKeep:"السعر الجديد على الحصص الجاية. الدخل القديم زي ما هو.",deleted:"اتحذفت",stopped:"اتوقفت والدخل القديم محفوظ",cancelledT:"اتلغت الحصة",movedT:"اتنقلت الحصة",restored:"رجعت الحصة",
 amt:"المبلغ في اليوم ده",daynote:"ملاحظة اليوم",daynoteph:"شرحنا إيه؟ الواجب؟",move:"نقل لميعاد تاني",moveH:"نقل حصة اليوم ده بس",moveB:"انقل الحصة",skip:"إلغاء اليوم ده بس",stop:"وقف الحصة من اليوم ده",stopS:"مش هتظهر تاني، والدخل القديم يفضل.",delall:"حذف نهائي من كل الأسابيع",dq:"حذف الحصة من كل الأسابيع؟",dqm:"هيتمسح معاها دخل متسجل: ",
 call:"اتصال",wa:"واتساب",waOwe:"السلام عليكم، تذكير بحساب حصة ",amount:"المبلغ: ",hist:"السجل",total:"إجمالي اللي قبضته",place1:"المكان",status:"الحالة",sum:"ملخص الدخل",wkday:"اليوم",sessions:"الحصص",prev:"السابق",nxt:"التالي",min:" د",hr:" س",and:" و",one:"حصة واحدة",two:"حصتين",few:"حصص",many:"حصة",zero:"مفيش حصص"},
-en:{app:"Sessions Planner",ov:"Summary",tWeek:"This week",lWeek:"Last week",tMonth:"This month",lMonth:"Last month",months:"Income month by month",mAvg:"Average past month",mBest:"Best month",tYear:"This year",allTime:"All time",weeksOf:"Weeks of this month",tapMonth:"Tap a month to see its details",soFar:"so far",home:"Home",gm:"Good morning",ge:"Good evening",have:"Today you have",freeT:"You are free today",freeTS:"No sessions. Enjoy your day!",openDay:"Open today's sessions",next7:"Coming days",free:"Free",freeDays:"Free days",shareFree:"Share free days",noFree:"No free days in the coming week.",freeMsg:"My free days:",thisMo:"Collected this month",owedAll:"Owed to you",start:"Start adding sessions",notif:"Daily sessions notification",notifS:"Your phone reminds you on days with sessions",notifOn:"On. The phone picks the time and may be late.",notifNo:"Not supported here. Use the phone calendar instead.",notifDeny:"Notifications are blocked. Allow them in phone settings.",notifInst:"Install the app to the home screen from Chrome first, then turn this on.",on:"On",off:"Off",day:"Day",week:"Week",money:"Income",more:"More",today:"Today",add:"New session",edit:"Edit session",weekly:"Every week",once:"One time",days:"Days",date:"Date",time:"Time",fee:"Fee",place:"Place or group name",stu:"Students (one per line)",stuph:"Ahmed - Prep 3\nAsmaa - Prep 2",note:"Permanent note",save:"Save",cancel:"Cancel",close:"Close",cur:"EGP",
+en:{app:"Sessions Planner",byW:"By week",byM:"By month",byY:"By year",lYear:"Last year",tapRow:"Tap a row to see its details",older:"Show older",analysis:"More analysis",back:"Back",ov:"Summary",tWeek:"This week",lWeek:"Last week",tMonth:"This month",lMonth:"Last month",months:"Income month by month",mAvg:"Average past month",mBest:"Best month",tYear:"This year",allTime:"All time",weeksOf:"Weeks of this month",tapMonth:"Tap a month to see its details",soFar:"so far",home:"Home",gm:"Good morning",ge:"Good evening",have:"Today you have",freeT:"You are free today",freeTS:"No sessions. Enjoy your day!",openDay:"Open today's sessions",next7:"Coming days",free:"Free",freeDays:"Free days",shareFree:"Share free days",noFree:"No free days in the coming week.",freeMsg:"My free days:",thisMo:"Collected this month",owedAll:"Owed to you",start:"Start adding sessions",notif:"Daily sessions notification",notifS:"Your phone reminds you on days with sessions",notifOn:"On. The phone picks the time and may be late.",notifNo:"Not supported here. Use the phone calendar instead.",notifDeny:"Notifications are blocked. Allow them in phone settings.",notifInst:"Install the app to the home screen from Chrome first, then turn this on.",on:"On",off:"Off",day:"Day",week:"Week",money:"Income",more:"More",today:"Today",add:"New session",edit:"Edit session",weekly:"Every week",once:"One time",days:"Days",date:"Date",time:"Time",fee:"Fee",place:"Place or group name",stu:"Students (one per line)",stuph:"Ahmed - Prep 3\nAsmaa - Prep 2",note:"Permanent note",save:"Save",cancel:"Cancel",close:"Close",cur:"EGP",
 extra:"More details (optional)",dur:"Length",nodur:"Not set",phone:"Parent or student phone",need:"Enter place, time and pick a day.",clash:"Another session is at the same time: ",anyway:"Save anyway",
 paidb:"Done & paid",oweb:"Done, not paid yet",paid:"Done & paid",owe:"Not paid yet",got:"Got paid",unmarkT:"Remove mark",
 none:"No sessions this day",noneS:"A day off, or tap New session.",nod:"No sessions",nextUp:"Next session",now:"Now",after:"in ",dayDone:"All done for today",collected:"Collected",ofx:"of",
@@ -229,7 +233,7 @@ const ic=(n,c)=>`<svg class="i ${c||""}" viewBox="0 0 24 24" aria-hidden="true">
  X cancelled days (1, or {to,id} when moved), N day notes. Old data and backups load unchanged. */
 const $=id=>document.getElementById(id),ORDER=[6,0,1,2,3,4,5];
 let S=[],P={},X={},N={},goal=0,theme="auto",lastBk="",lang="ar";
-let tab="day",sel=key(new Date()),lastToday=sel,per="o",allM=false,isel=sel,openPend=false,sheet=null,F=null,undoSnap=null,toastT;
+let tab="day",sel=key(new Date()),lastToday=sel,per="w",inD=false,allM=false,isel=sel,openPend=false,sheet=null,F=null,undoSnap=null,toastT;
 function ld(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){toast(t("saveErr"));return false}}
 function key(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
@@ -302,7 +306,7 @@ function badge(v){return v.done?(v.paid?`<span class="st ok">${ic("check")}${t("
 const dat=v=>`data-id="${esc(v.id)}" data-k="${v.k}"`;
 function markBtns(v){return v.done
   ?`<div class="r2" style="align-items:center;flex-direction:row;flex-wrap:wrap">${badge(v)}<span style="flex:1"></span>${v.paid?"":`<button class="btn s p" data-a="paid" ${dat(v)}>${t("got")}</button>`}<button class="link" data-a="unmark" ${dat(v)} aria-label="${t("unmarkT")}">${t("undo")}</button></div>`
-  :`<div class="r2"><button class="btn p g" data-a="paid" ${dat(v)}>${t("paidb")}</button><button class="btn g" data-a="owe" ${dat(v)}>${t("oweb")}</button></div>`}
+  :`<div class="r3"><button class="btn p" data-a="paid" ${dat(v)}>${t("paidb")}</button><button class="btn" data-a="owe" ${dat(v)}>${t("oweb")}</button><button class="btn d" data-a="skip" ${dat(v)}>${t("cancelled")}</button></div>`}
 const next7=()=>Array.from({length:7},(_,i)=>{const k=addDays(now(),i);return{k,L:on(k)}});
 function vHome(){const td=now(),D=next7(),L=D[0].L,d=new Date(),nm=d.getHours()*60+d.getMinutes(),nx=L.find(v=>!v.done&&mins(v.time)+(v.dur||60)>nm);
   let h=`<header class="head"><div class="tt"><h1>${t(d.getHours()<12?"gm":"ge")}</h1><p>${dLong(td)}</p></div></header>`;
@@ -333,27 +337,27 @@ function vWeek(){
   const ws=wStart(sel),td=now(),W=Array.from({length:7},(_,i)=>{const k=addDays(ws,i);return{k,L:on(k)}}),all=W.flatMap(d=>d.L),dn=all.filter(v=>v.done),got=sum(all.filter(v=>v.paid),v=>v.fee),tot=sum(all,v=>v.fee);
   return `<header class="head"><div class="tt"><h1>${t("week")}</h1><p>${perName("w",ws)}</p></div>${ws===wStart(td)?"":`<button class="pill" data-a="today">${t("today")}</button>`}${arrows("wk","wk","")}</header>`+
   (S.length?`<section class="hero"><small>${t("income")}</small><div class="big">${num(got)} <span>${t("cur")}</span></div><div class="kv"><small>${t("ofx")} ${money(tot)}</small><small>${num(dn.length)}/${num(all.length)} ${t("sessions")}</small></div><div class="track"><i style="width:${tot?Math.round(got/tot*100):0}%"></i></div></section>`:`<div class="welcome"><b>${t("wh")}</b>${t("wp")}</div>`)+
-  W.map(({k,L})=>`<section class="dg${k===td?" td":""}"><div class="dh"><button class="nm" data-a="go" data-k="${k}">${fmt(k,{weekday:"long"})}<span>${fmt(k,{day:"numeric",month:"short"})}${L.length?" · "+money(sum(L,v=>v.fee)):" · "+t("nod")}</span></button><button class="plus" data-a="add" data-k="${k}" aria-label="${esc(t("add")+" "+dLong(k))}">${ic("plus")}</button></div>${L.map(v=>`<button class="mini" data-a="det" ${dat(v)}><span class="tm">${esc(fmtT(v.time))}</span><span class="x" style="--h:${hue(v.place)}"><b class="pn" style="font-size:15px">${esc(v.place)}</b><span>${esc(studs(v))}</span></span>${v.done?`<span class="st ${v.paid?"ok":"owe"}" role="img" aria-label="${v.paid?t("paid"):t("owe")}">${ic(v.paid?"check":"clock")}</span>`:""}</button>`).join("")}</section>`).join("")}
+  W.map(({k,L})=>`<section class="dg${k===td?" td":""}"><div class="dh"><button class="nm" data-a="go" data-k="${k}">${fmt(k,{weekday:"long"})}<span>${fmt(k,{day:"numeric",month:"short"})}${L.length?" · "+money(sum(L,v=>v.fee)):" · "+t("nod")}</span></button><button class="plus" data-a="add" data-k="${k}" aria-label="${esc(t("add")+" "+dLong(k))}">${ic("plus")}</button></div>${L.map(v=>`<button class="mini" data-a="det" ${dat(v)}><span class="tm">${esc(fmtT(v.time))}</span><span class="x" style="--h:${hue(v.place)}"><b class="pn" style="font-size:15px">${esc(v.place)}</b><span>${esc(studs(v))}</span></span>${v.done?`<span class="st ${v.paid?"ok":"owe"}" role="img" aria-label="${v.paid?t("paid"):t("owe")}">${ic(v.paid?"check":"clock")}</span>`:""}</button>`).join("")}${off(k).map(v=>`<button class="mini off" data-a="go" data-k="${k}"><span class="tm">${esc(fmtT(v.time))}</span><span class="x"><b>${esc(v.place)}</b></span><span class="st off">${v.x.to?t("moved")+dMid(v.x.to):t("cancelled")}</span></button>`).join("")}</section>`).join("")}
 function nice(m){if(m<=0)return 100;const p=10**Math.floor(Math.log10(m));return [1,1.2,1.6,2,3,4,5,6,8,10].map(x=>x*p).find(x=>x>=m)}
-let bars=[];
-const perSeg=()=>`<div class="seg">${[["o","ov"],["w","wk"],["m","mo"],["y","yr"]].map(([p,l])=>`<button data-a="per" data-v="${p}" class="${per===p?"on":""}" aria-pressed="${per===p}">${t(l)}</button>`).join("")}</div>`;
+let bars=[],moreD=false;
+document.addEventListener("toggle",e=>{if(e.target.className==="det")moreD=e.target.open},true);
+const perSeg=()=>`<div class="seg">${[["w","byW"],["m","byM"],["y","byY"]].map(([p,l])=>`<button data-a="per" data-v="${p}" class="${per===p?"on":""}" aria-pressed="${per===p}">${t(l)}</button>`).join("")}</div>`;
 /* Totals of recorded sessions between two dates, from an already loaded list */
 function tot(R,a,b){const o={inc:0,owe:0,n:0};for(const v of R)if(v.k>=a&&v.k<=b){o.n++;v.paid?o.inc+=v.fee:o.owe+=v.fee}return o}
-function monthsList(R){const out=[],first=R.length?R[R.length-1].k.slice(0,7):now().slice(0,7);let k=now().slice(0,7)+"-01";
-  while(k.slice(0,7)>=first){out.push({k,...tot(R,...range("m",k))});k=shift("m",k,-1)}return out}
-function hbRow(k,p,name,o,mx){return `<button class="hb" data-a="peek" data-k="${k}" data-v="${p}"><div class="kv"><span>${name}</span><b>${money(o.inc)}</b></div><i class="hbar" style="width:${o.inc/mx*100}%"></i><small>${cnt(o.n)}${o.owe?" · "+t("owe")+" "+money(o.owe):""}</small></button>`}
+function periods(R,p){const out=[],first=range(p,R.length?R[R.length-1].k:now())[0];let k=range(p,now())[0];
+  while(k>=first){out.push({k,...tot(R,...range(p,k))});k=shift(p,k,-1)}return out}
 function debtBox(D){return `<section class="box"><div class="kv"><h3>${t("debts")}</h3>${D.length?`<b>${money(sum(D,v=>v.fee))}</b>`:""}</div>${D.length?D.slice(0,4).map(debtRow).join("")+(D.length>4?`<button class="link" data-a="debts">${t("showAll")} (${num(D.length)})</button>`:""):`<p class="hint">${t("nodebts")}</p>`}</section>`}
-function vOver(){const td=now(),R=recs(),M=monthsList(R),past=M.slice(1),best=M.reduce((a,b)=>b.inc>a.inc?b:a),mx=Math.max(1,best.inc);
-  const T4=[["tWeek","w",td],["lWeek","w",shift("w",td,-1)],["tMonth","m",td],["lMonth","m",shift("m",td,-1)]];
+const NM={w:["tWeek","lWeek"],m:["tMonth","lMonth"],y:["tYear","lYear"]};
+/* Income opens on one plain list: this period first, then every one before it. Details open on tap. */
+function vOver(){const R=recs(),L=periods(R,per),c=L[0],mx=Math.max(1,...L.map(x=>x.inc)),D=R.filter(v=>!v.paid),lim=per==="w"?8:12;
   return `<header class="head"><div class="tt"><h1>${t("money")}</h1></div><button class="pill" data-a="share">${t("share")}</button></header>${perSeg()}
-  <div class="tiles">${T4.map(([l,p,k])=>{const o=tot(R,...range(p,k));return `<button class="tile${p==="m"&&l==="tMonth"||l==="tWeek"?" hot":""}" data-a="peek" data-k="${k}" data-v="${p}">${t(l)}<b>${money(o.inc)}</b>${cnt(o.n)}</button>`}).join("")}</div>
-  <section class="box"><h3>${t("months")}</h3><p class="read">${t("tapMonth")}</p>${(allM?M:M.slice(0,6)).map((m,i)=>hbRow(m.k,"m",perName("m",m.k)+(i?"":" · "+t("soFar")),m,mx)).join("")}${M.length>6&&!allM?`<button class="link" data-a="allm">${t("showAll")} (${num(M.length)})</button>`:""}</section>
-  <div class="tiles">${past.length?`<div class="tile">${t("mAvg")}<b>${money(Math.round(sum(past,m=>m.inc)/past.length))}</b></div><button class="tile" data-a="peek" data-k="${best.k}" data-v="m">${t("mBest")}: ${fmt(best.k,{month:"long"})}<b>${money(best.inc)}</b></button>`:""}<button class="tile" data-a="peek" data-k="${td}" data-v="y">${t("tYear")}<b>${money(tot(R,...range("y",td)).inc)}</b></button><div class="tile">${t("allTime")}<b>${money(sum(R,v=>v.paid?v.fee:0))}</b></div></div>${debtBox(R.filter(v=>!v.paid))}`}
+  <button class="hero" style="display:block;width:100%" data-a="peek" data-k="${c.k}" data-v="${per}"><small>${t("collected")} · ${t(NM[per][0])}</small><div class="big">${num(c.inc)} <span>${t("cur")}</span></div><small>${perName(per,c.k)} · ${cnt(c.n)}${c.owe?" · "+t("owe")+" "+money(c.owe):""}</small></button>
+  ${L.length>1?`<section class="box"><p class="read">${t("tapRow")}</p>${(allM?L:L.slice(0,lim+1)).slice(1).map((o,i)=>`<button class="hb big" data-a="peek" data-k="${o.k}" data-v="${per}"><div class="kv"><span>${i===0?`<strong>${t(NM[per][1])}</strong> `:""}${perName(per,o.k)}</span><b>${money(o.inc)}</b></div><i class="hbar" style="width:${o.inc/mx*100}%"></i><small>${cnt(o.n)}${o.owe?" · "+t("owe")+" "+money(o.owe):""}</small></button>`).join("")}${L.length>lim+1&&!allM?`<button class="link" data-a="allm">${t("older")}</button>`:""}</section>`:""}${D.length?debtBox(D):""}`}
 function weeksBox(a,b){const R=recs(),W=[];for(let k=a;k<=b;){const e=addDays(wStart(k),6),z=e<b?e:b;W.push({k,z,...tot(R,k,z)});k=addDays(z,1)}
   const mx=Math.max(1,...W.map(w=>w.inc)),d={day:"numeric",month:"short"};
   return `<section class="box"><h3>${t("weeksOf")}</h3>${W.map(w=>`<div class="hb"><div class="kv"><span>${fmt(w.k,d)}${w.k===w.z?"":" – "+fmt(w.z,d)}</span><b>${money(w.inc)}</b></div><i class="hbar" style="width:${w.inc/mx*100}%"></i><small>${cnt(w.n)}${w.owe?" · "+t("owe")+" "+money(w.owe):""}</small></div>`).join("")}</section>`}
 function vMoney(){
-  if(per==="o")return vOver();
+  if(!inD)return vOver();
   const td=now(),[a,b]=range(per,isel),r=stats(a,b),cur=a<=td&&td<=b;
   const pk=shift(per,a,-1),[pa,pb]=range(per,pk);let pe=pb;
   if(cur){const c=addDays(pa,Math.round((parse(td)-parse(a))/864e5));if(c<pb)pe=c}
@@ -361,21 +365,22 @@ function vMoney(){
   if(per==="y"){const M=Array.from({length:12},(_,i)=>({l:fmt(a.slice(0,5)+String(i+1).padStart(2,"0")+"-01",{month:"long"}),s:lang==="ar"?num(i+1):fmt(a.slice(0,5)+String(i+1).padStart(2,"0")+"-01",{month:"narrow"}),inc:0,n:0}));for(const k in r.days){const m=M[+k.slice(5,7)-1];m.inc+=r.days[k].inc;m.n+=r.days[k].n}bars=M}
   else bars=Object.keys(r.days).map((k,i)=>({l:dMid(k),s:per==="w"?fmt(k,{weekday:"short"}):(i===0||(i+1)%5===0?num(i+1):""),...r.days[k]}));
   const mx=nice(Math.max(...bars.map(x=>x.inc))),pl=Object.entries(r.places).sort((x,y)=>y[1].inc-x[1].inc||y[1].n-x[1].n),pm=Math.max(1,...pl.map(p=>p[1].inc)),wm=Math.max(1,...Object.values(r.wd));
-  const debts=recs().filter(v=>v.done&&!v.paid),wn=w=>fmt(addDays("2024-01-06",(w+1)%7),{weekday:"long"});
-  let h=`<header class="head"><div class="tt"><h1>${t("money")}</h1></div><button class="pill" data-a="share">${t("share")}</button></header>
-  ${perSeg()}
+  const wn=w=>fmt(addDays("2024-01-06",(w+1)%7),{weekday:"long"});
+  let h=`<header class="head"><button class="pill" data-a="back">${t("back")}</button><div class="tt"><h1>${t("money")}</h1></div><button class="pill" data-a="share">${t("share")}</button></header>
   <div class="nav">${arrows("inav","inav",`<b>${perName(per,isel)}</b>`)}</div>
   <section class="hero"><small>${t("income")}</small><div class="big">${num(r.inc)} <span>${t("cur")}</span></div>${ch===null?"":`<span class="delta">${ch>=0?"▲":"▼"} ${num(Math.abs(ch))}% ${t(cur?"vsS":"vs")}</span>`}</section>
   <div class="tiles"><div class="tile">${t("sess")}<b>${num(r.n)}</b></div><div class="tile">${t("avg")}<b>${money(r.n?Math.round((r.inc+r.owe)/r.n):0)}</b></div><div class="tile">${t("owed")}<b>${money(r.owe)}</b></div><div class="tile">${t("expd")}<b>${money(r.exp)}</b></div></div>`;
   if(per==="m"&&cur){const end=r.inc+r.owe+r.exp;h+=goal?`<button class="box goal" style="display:block;width:100%" data-a="goal"><div class="kv"><h3>${t("goal")}</h3><b>${num(Math.round(r.inc/goal*100))}%</b></div><div class="track"><i style="width:${Math.min(100,r.inc/goal*100)}%"></i></div><p class="hint">${r.inc>=goal?t("goalHit"):t("left")+" "+money(goal-r.inc)+" "+t("ofx")+" "+money(goal)}</p><p class="hint" style="margin:0">${t("pace")}${money(end)}</p></button>`:`<button class="box set" data-a="goal">${ic("goal")}<span class="x"><b>${t("setGoal")}</b><span>${t("pace")}${money(end)}</span></span></button>`}
-  h+=`<section class="box"><h3>${t("chart")}</h3>${r.inc?`<p class="read" id="read" aria-live="polite">${t("tapbar")}</p><div class="chart"><div class="plot" id="plot">${bars.map((x,i)=>`<div class="col" data-b="${i}"><i style="height:${x.inc/mx*100}%"></i></div>`).join("")}</div><div class="yax"><span>${num(mx)}</span><span>${num(mx/2)}</span><span>${num(0)}</span></div><div class="xax">${bars.map(x=>`<span>${x.s}</span>`).join("")}</div></div><details class="tb"><summary>${t("table")}</summary><table><tr><th>${t("date")}</th><th>${t("sessions")}</th><th>${t("money")}</th></tr>${bars.filter(x=>x.n).map(x=>`<tr><td>${x.l}</td><td>${num(x.n)}</td><td>${money(x.inc)}</td></tr>`).join("")}</table></details>`:`<p class="hint">${t("noinc")}</p>`}</section>`;
   if(per==="m"&&r.n)h+=weeksBox(a,b);
-  h+=debtBox(debts);
+  if(r.n||r.can||r.un)h+=`<details class="det" ${moreD?"open":""}><summary>${t("analysis")}</summary>`;
+  h+=`<section class="box"><h3>${t("chart")}</h3>${r.inc?`<p class="read" id="read" aria-live="polite">${t("tapbar")}</p><div class="chart"><div class="plot" id="plot">${bars.map((x,i)=>`<div class="col" data-b="${i}"><i style="height:${x.inc/mx*100}%"></i></div>`).join("")}</div><div class="yax"><span>${num(mx)}</span><span>${num(mx/2)}</span><span>${num(0)}</span></div><div class="xax">${bars.map(x=>`<span>${x.s}</span>`).join("")}</div></div><details class="tb"><summary>${t("table")}</summary><table><tr><th>${t("date")}</th><th>${t("sessions")}</th><th>${t("money")}</th></tr>${bars.filter(x=>x.n).map(x=>`<tr><td>${x.l}</td><td>${num(x.n)}</td><td>${money(x.inc)}</td></tr>`).join("")}</table></details>`:`<p class="hint">${t("noinc")}</p>`}</section>`;
+
   if(pl.length)h+=`<section class="box"><h3>${t("byPlace")}</h3>${pl.map(([p,o])=>`<button class="hb" data-a="place" data-v="${esc(p)}"><div class="kv"><span>${esc(p)}</span><b>${money(o.inc)}</b></div><i class="hbar" style="width:${o.inc/pm*100}%"></i><small>${cnt(o.n)}${o.owe?" · "+t("owe")+" "+money(o.owe):""}</small></button>`).join("")}</section>`;
   if(r.inc&&per!=="w")h+=`<section class="box"><h3>${t("byDay")}</h3>${ORDER.filter(w=>r.wd[w]).map(w=>`<div class="hb"><div class="kv"><span>${wn(w)}</span><b>${money(r.wd[w])}</b></div><i class="hbar" style="width:${r.wd[w]/wm*100}%"></i></div>`).join("")}</section>`;
   const I=[];if(r.inc){const bw=Object.entries(r.wd).sort((x,y)=>y[1]-x[1])[0];I.push(t("iBest")+wn(+bw[0]));I.push(t("iTop")+pl[0][0]+" ("+num(Math.round(pl[0][1].inc/r.inc*100))+"%)")}
   if(r.can)I.push(t("iCan")+num(r.can)+" ("+t("iLost")+money(r.lost)+")");if(r.un)I.push(t("iUn")+num(r.un));
   if(I.length)h+=`<section class="box"><h3>${t("ins")}</h3><ul class="ins">${I.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section>`;
+  if(r.n||r.can||r.un)h+="</details>";
   return h}
 function debtRow(v){return `<div class="mini"><button class="x" data-a="det" ${dat(v)}><b>${esc(v.place)}</b><span>${dMid(v.k)} · ${money(v.fee)}</span></button>${v.phone?`<a class="btn s" target="_blank" rel="noopener" href="${waLink(v,true)}">${t("wa")}</a>`:""}<button class="btn s p" data-a="paid" ${dat(v)}>${t("got")}</button></div>`}
 function needBk(){return S.length>0&&(!lastBk||addDays(lastBk,30)<now())}
@@ -390,7 +395,7 @@ function vMore(){const seg=(a,c,o)=>`<div class="seg">${o.map(([v,l])=>`<button 
 function show(html,re){sheet=re||null;$("sh").innerHTML=html;$("sh").scrollTop=0;if(!$("ov").classList.contains("on")){$("ov").classList.add("on");document.body.style.overflow="hidden";history.pushState({sh:1},"")}$("sh").focus({preventScroll:true})}
 function hide(){sheet=null;F=null;$("ov").classList.remove("on");document.body.style.overflow=""}
 function close(){if(!$("ov").classList.contains("on"))return;hide();if(history.state&&history.state.sh)history.back()}
-addEventListener("popstate",hide);
+addEventListener("popstate",e=>{hide();if(inD&&!(e.state&&e.state.d)){inD=false;render()}});
 const top_=(h,p)=>`<div class="shh"><div><h2>${h}</h2>${p?`<p>${p}</p>`:""}</div><button class="ib" data-a="close" aria-label="${t("close")}">${ic("x")}</button></div>`;
 function wa(p){let d=p.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[^\d+]/g,"");if(d[0]==="+")d=d.slice(1);else if(d.startsWith("00"))d=d.slice(2);else if(d[0]==="0")d="20"+d.slice(1);return d}
 function waLink(v,owe){return "https://wa.me/"+wa(v.phone)+(owe?"?text="+encodeURIComponent(t("waOwe")+dLong(v.k)+"\n"+t("amount")+money(v.fee)):"")}
@@ -400,7 +405,7 @@ function det(id,k){const s=S.find(x=>x.id===id);if(!s)return close();const v=vie
   (v.phone?`<div class="r2" style="flex-direction:row"><a class="btn g" href="tel:${esc(v.phone.replace(/[^\d+٠-٩]/g,"").replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632))}">${t("call")}</a><a class="btn g" target="_blank" rel="noopener" href="${waLink(v,v.done&&!v.paid)}">${t("wa")}</a></div>`:"")+
   (v.done?`<label for="d_amt">${t("amt")}</label><input id="d_amt" type="number" min="0" inputmode="decimal" value="${v.fee}" ${dat(v)}>`:"")+
   `<label for="d_note">${t("daynote")}</label><textarea id="d_note" rows="2" placeholder="${t("daynoteph")}" ${dat(v)}>${esc(N[q]||"")}</textarea>
-  <div class="acts"><button class="btn" data-a="ed" ${dat(v)}>${t("edit")}</button>${v.done?"":`<button class="btn" data-a="mv" ${dat(v)}>${t("move")}</button>${s.weekly?`<button class="btn d" data-a="skip" ${dat(v)}>${t("skip")}</button>`:""}`}</div>`,()=>det(id,k))}
+  <div class="acts"><button class="btn" data-a="ed" ${dat(v)}>${t("edit")}</button>${v.done?"":`<button class="btn" data-a="mv" ${dat(v)}>${t("move")}</button>`}</div>`,()=>det(id,k))}
 function mv(id,k){const s=S.find(x=>x.id===id);show(top_(t("moveH"),esc(s.place)+" · "+dMid(k))+`<div class="row"><div><label for="v_d">${t("date")}</label><input type="date" id="v_d" value="${k}"></div><div><label for="v_t">${t("time")}</label><input type="time" id="v_t" value="${s.time}"></div></div><button class="btn p full" data-a="mvok" ${dat({id,k})}>${t("moveB")}</button>`)}
 function form(id,k){const s=id?S.find(x=>x.id===id):null;F={id:id||null,k,wk:s?!!s.weekly:true,pick:[wday(s&&s.weekly?s.date:k)],ok:false};
   const v=s||{time:"14:00",fee:"",place:"",students:"",note:"",phone:"",dur:0};
@@ -464,7 +469,7 @@ function restore(txt){let o;try{o=JSON.parse(txt);if(!o||!Array.isArray(o.S))thr
   const before=snap();({S,P,X,N}=o);if(Number(o.goal)>0){goal=Number(o.goal);sv("goal",goal)}migrate();close();commit(t("rsok"),before)}
 function csv(){const R=recs();if(!R.length)return toast(t("nothing"));const c=x=>{x=String(x);if(/^[=+\-@\t]/.test(x))x="'"+x;return '"'+x.replace(/"/g,'""')+'"'};
   give("income-"+now()+".csv","text/csv","\ufeff"+[[t("date"),t("wkday"),t("time"),t("place1"),t("students"),t("status"),t("money"),t("daynote")],...R.map(v=>[v.k,fmt(v.k,{weekday:"long"}),v.time,v.place,studs(v),v.paid?t("paid"):t("owe"),v.fee,N[v.id+"|"+v.k]||""])].map(r=>r.map(c).join(",")).join("\r\n"))}
-function ics(){const td=now(),L=S.filter(s=>s.weekly?!(s.end&&(s.end<=td||s.end<=s.date)):s.date>=td);if(!L.length)return toast(t("nothing"));
+function ics(){const td=now(),L=S.filter(s=>s.weekly?!(s.end&&(s.end<=td||s.end<=s.date)):s.date>=td&&!X[s.id+"|"+s.date]);if(!L.length)return toast(t("nothing"));
   const e=x=>String(x).replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\r?\n/g,"\\n"),d=(k,tm)=>k.replace(/-/g,"")+"T"+tm.replace(":","")+"00",stamp=new Date().toISOString().replace(/[-:]|\.\d+/g,"");
   const fold=l=>{const a=[...l],o=[];while(a.length)o.push(a.splice(0,35).join(""));return o.join("\r\n ")};
   const out=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Sessions Planner//AR","CALSCALE:GREGORIAN"];
@@ -492,15 +497,16 @@ undo(){if(!undoSnap)return;({S,P,X,N}=JSON.parse(undoSnap));undoSnap=null;$("toa
 topend(){sel=now();openPend=true;tab="day";render();scrollTo(0,0)},
 sharefree(){const F7=next7().filter(d=>!d.L.length);F7.length?shareText(t("freeMsg")+"\n"+F7.map(d=>"• "+dLong(d.k)).join("\n")):toast(t("noFree"))},
 notif(d){setNotif(d.v==="1")},
-peek(d){per=d.v;isel=d.k;tab="money";render();scrollTo(0,0)},allm(){allM=true;render()},
-tab(d){tab=d.v;if(tab==="money"){isel=now();per="o"}render();scrollTo(0,0)},
+back(){if(history.state&&history.state.d)history.back();else{inD=false;render()}},
+peek(d){per=d.v;isel=d.k;tab="money";inD=true;history.pushState({d:1},"");render();scrollTo(0,0)},allm(){allM=true;render()},
+tab(d){tab=d.v;inD=false;allM=false;render();scrollTo(0,0)},
 sel(d){sel=d.k;render()},today(){sel=now();render()},wk(d){sel=addDays(sel,7*d.v);render()},
 go(d){sel=d.k;tab="day";render();scrollTo(0,0)},pend(){openPend=!openPend;render()},
 paid(d){const b=snap();mark(d.id,d.k,true);commit(t("paid"),b);refresh()},
 owe(d){const b=snap();mark(d.id,d.k,false);commit(t("owe"),b);refresh()},
 unmark(d){const b=snap();delete P[d.id+"|"+d.k];commit(t("unmarkT"),b);refresh()},
-skip(d){const b=snap(),s=S.find(x=>x.id===d.id);if(s.weekly){delete P[d.id+"|"+d.k];X[d.id+"|"+d.k]=1}else S=S.filter(x=>x!==s);close();commit(t("cancelledT"),b)},
-skipall(d){const b=snap();on(d.k).filter(v=>!v.done).forEach(v=>{if(v.weekly)X[v.id+"|"+d.k]=1;else S=S.filter(x=>x.id!==v.id)});commit(t("cancelledT"),b)},
+skip(d){const b=snap(),q=d.id+"|"+d.k;delete P[q];X[q]=1;close();commit(t("cancelledT"),b)},
+skipall(d){const b=snap();on(d.k).filter(v=>!v.done).forEach(v=>{X[v.id+"|"+d.k]=1});commit(t("cancelledT"),b)},
 unskip(d){const b=snap(),q=d.id+"|"+d.k,x=X[q];delete X[q];if(x.id&&!Object.keys(P).some(p=>p.startsWith(x.id+"|")))S=S.filter(s=>s.id!==x.id);commit(t("restored"),b)},
 det(d){det(d.id,d.k)},add(d){form(null,d.k)},ed(d){form(d.id,d.k)},mv(d){mv(d.id,d.k)},close,
 mvok(d){const b=snap(),s=S.find(x=>x.id===d.id),nd=$("v_d").value,nt=$("v_t").value;if(!nd||!nt)return;
@@ -512,12 +518,12 @@ pick(d){const w=+d.v;F.pick=F.id?[w]:F.pick.includes(w)?F.pick.filter(x=>x!==w):
 save,
 stop(){const b=snap(),s=S.find(x=>x.id===F.id);s.end=F.k;close();commit(t("stopped"),b)},
 del(){const id=F.id,inc=sum(recs().filter(v=>v.id===id&&v.paid),v=>v.fee);if(!confirm(t("dq")+(inc?"\n"+t("dqm")+money(inc):"")))return;const b=snap();S=S.filter(x=>x.id!==id);for(const M of [P,X,N])for(const q in M)if(q.startsWith(id+"|"))delete M[q];close();commit(t("deleted"),b)},
-per(d){per=d.v;isel=now();render()},inav(d){isel=shift(per,isel,+d.v);render()},
+per(d){per=d.v;allM=false;render()},inav(d){isel=shift(per,isel,+d.v);render()},
 place(d){placeSheet(d.v)},debts:debtSheet,
 settle(d){const b=snap();recs().filter(v=>v.place===d.v&&!v.paid).forEach(v=>mark(v.id,v.k,true));commit(t("got"),b);refresh()},
 goal(){show(top_(t("goal"))+`<label for="g_v">${t("goalAmt")}</label><input id="g_v" type="number" min="0" inputmode="numeric" value="${goal||""}"><button class="btn p full" data-a="goalok">${t("save")}</button>${goal?`<button class="btn full" data-a="goalrm">${t("rmGoal")}</button>`:""}`)},
 goalok(){goal=Math.max(0,Number($("g_v").value)||0);sv("goal",goal);close();render()},goalrm(){goal=0;sv("goal",0);close();render()},
-share(){if(per==="o"){const R=recs(),td=now(),l=(n,p,k)=>t(n)+": "+money(tot(R,...range(p,k)).inc);return shareText([t("sum"),l("tWeek","w",td),l("lWeek","w",shift("w",td,-1)),"",...monthsList(R).slice(0,12).map(m=>"• "+perName("m",m.k)+": "+money(m.inc)+" ("+cnt(m.n)+")")].join("\n"))}const[a,b]=range(per,isel),r=stats(a,b);shareText([t("sum")+" · "+perName(per,isel),t("income")+": "+money(r.inc),t("sess")+": "+num(r.n),r.owe?t("owe")+": "+money(r.owe):"",...Object.entries(r.places).sort((x,y)=>y[1].inc-x[1].inc).map(([p,o])=>"• "+p+": "+money(o.inc)+" ("+cnt(o.n)+")")].filter(Boolean).join("\n"))},
+share(){if(!inD)return shareText([t("sum"),...periods(recs(),per).slice(0,12).map(m=>"• "+perName(per,m.k)+": "+money(m.inc)+" ("+cnt(m.n)+")")].join("\n"));const[a,b]=range(per,isel),r=stats(a,b);shareText([t("sum")+" · "+perName(per,isel),t("income")+": "+money(r.inc),t("sess")+": "+num(r.n),r.owe?t("owe")+": "+money(r.owe):"",...Object.entries(r.places).sort((x,y)=>y[1].inc-x[1].inc).map(([p,o])=>"• "+p+": "+money(o.inc)+" ("+cnt(o.n)+")")].filter(Boolean).join("\n"))},
 students(){show(top_(t("students"))+`<input id="q" type="search" placeholder="${t("search")}" aria-label="${t("search")}"><div id="ql" style="margin-top:8px">${studRows("")}</div>`)},
 bk:backup,csv,ics,
 rs(){show(top_(t("rs"),t("rsW"))+`<button class="btn p full" data-a="rsfile">${t("rsF")}</button><label for="r_t">${t("rsP")}</label><textarea id="r_t" rows="4" dir="ltr"></textarea><button class="btn full" data-a="rstext">${t("rs")}</button>`)},
